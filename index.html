@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzería Classico - Medellín</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    :root {
+        --terra-dark: #5C4033;
+        --terra-medium: #8B6F47;
+        --terra-light: #A0826D;
+        --cream: #F5F1E8;
+        --accent-red: #C1440D;
+        --accent-green: #6B8E23;
+        --text-dark: #2C2016;
+        --shadow: rgba(92, 64, 51, 0.15);
+    }
+
+    body {
+        font-family: 'Lora', serif;
+        background-color: var(--cream);
+        color: var(--text-dark);
+        line-height: 1.6;
+    }
+
+    /* HEADER & NAVIGATION */
+    header {
+        background: linear-gradient(135deg, var(--terra-dark) 0%, var(--terra-medium) 100%);
+        padding: 1.5rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 15px var(--shadow);
+    }
+
+    nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--cream);
+        letter-spacing: 2px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .logo-icon {
+        font-size: 2.5rem;
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+    }
+
+    nav a {
+        color: var(--cream);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+        position: relative;
+    }
+
+    nav a::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--accent-red);
+        transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+        width: 100%;
+    }
+
+    /* HERO SECTION */
+    .hero {
+        background: linear-gradient(135deg, var(--terra-dark) 0%, var(--terra-medium) 100%);
+        padding: 6rem 2rem;
+        text-align: center;
+        color: var(--cream);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(192, 68, 13, 0.1) 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        margin: 0 auto;
+        animation: fadeInUp 1s ease-out;
+    }
+
+    .hero h1 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 4rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        letter-spacing: 3px;
+    }
+
+    .hero p {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        font-style: italic;
+        opacity: 0.95;
+    }
+
+    .cta-button {
+        display: inline-block;
+        padding: 1rem 2.5rem;
+        background-color: var(--accent-red);
+        color: var(--cream);
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(193, 68, 13, 0.3);
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+    }
+
+    .cta-button:hover {
+        background-color: #A03609;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(193, 68, 13, 0.4);
+    }
+
+    /* SECTION SPACING */
+    section {
+        padding: 5rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    section h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 3rem;
+        color: var(--terra-dark);
+        margin-bottom: 1rem;
+        text-align: center;
+        letter-spacing: 2px;
+    }
+
+    section h2::before {
+        content: '🍕';
+        margin-right: 1rem;
+    }
+
+    section h2::after {
+        content: '🍕';
+        margin-left: 1rem;
+    }
+
+    /* ABOUT SECTION */
+    #about {
+        background-color: var(--cream);
+    }
+
+    .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+    }
+
+    .about-text h3 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.8rem;
+        color: var(--terra-dark);
+        margin-bottom: 1rem;
+    }
+
+    .about-text p {
+        color: var(--text-dark);
+        margin-bottom: 1.5rem;
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+
+    .about-image {
+        width: 100%;
+        height: 350px;
+        background: linear-gradient(135deg, var(--terra-medium) 0%, var(--terra-light) 100%);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+        box-shadow: 0 10px 30px var(--shadow);
+        animation: slideInRight 0.8s ease-out;
+    }
+
+    /* MENU SECTION */
+    #menu {
+        background-color: #FAFAF7;
+    }
+
+    .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .menu-card {
+        background: var(--cream);
+        border-left: 4px solid var(--accent-red);
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px var(--shadow);
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+
+    .menu-card img {
+        transition: transform 0.3s ease;
+    }
+
+    .menu-card:hover img {
+        transform: scale(1.05);
+    }
+
+    .menu-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px var(--shadow);
+        border-left-color: var(--accent-green);
+    }
+
+    .menu-card h3 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.5rem;
+        color: var(--terra-dark);
+        margin-bottom: 0.5rem;
+    }
+
+    .menu-card .price {
+        color: var(--accent-red);
+        font-weight: 700;
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+    }
+
+    .menu-card p {
+        color: var(--text-dark);
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    /* CONTACT SECTION */
+    #contact {
+        background: linear-gradient(135deg, var(--terra-dark) 0%, var(--terra-medium) 100%);
+        color: var(--cream);
+        text-align: center;
+    }
+
+    #contact h2 {
+        color: var(--cream);
+    }
+
+    .contact-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .contact-card {
+        background: rgba(245, 241, 232, 0.1);
+        padding: 2rem;
+        border-radius: 8px;
+        backdrop-filter: blur(10px);
+    }
+
+    .contact-card h3 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .contact-card p {
+        font-size: 1.1rem;
+    }
+
+    .contact-card a {
+        color: var(--accent-red);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+    }
+
+    .contact-card a:hover {
+        color: var(--cream);
+    }
+
+    /* FOOTER */
+    footer {
+        background-color: var(--text-dark);
+        color: var(--cream);
+        text-align: center;
+        padding: 2rem;
+        font-size: 0.9rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+        nav ul {
+            gap: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+        }
+
+        .about-content {
+            grid-template-columns: 1fr;
+        }
+
+        .about-image {
+            height: 250px;
+        }
+
+        section h2 {
+            font-size: 2rem;
+        }
+
+        .menu-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .contact-info {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    /* SMOOTH SCROLL */
+    html {
+        scroll-behavior: smooth;
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- HEADER & NAV -->
+    <header>
+        <nav>
+            <div class="logo">
+                <span class="logo-icon">🍕</span>
+                Classico
+            </div>
+            <ul>
+                <li><a href="#about">Nosotros</a></li>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#loyalty">Puntos</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+```
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Pizzería Classico</h1>
+        <p>Auténtica pizza italiana hecha con los mejores ingredientes</p>
+        <button class="cta-button" onclick="document.getElementById('contact').scrollIntoView();">
+            Hacer Pedido
+        </button>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+    <h2>Nuestra Historia</h2>
+    <div class="about-content">
+        <div class="about-text">
+            <h3>Más de 20 años de tradición</h3>
+            <p>En Pizzería Classico, creemos en la simplicidad y la calidad. Cada pizza es elaborada con cuidado, utilizando ingredientes frescos y auténticas técnicas italianas que hemos perfeccionado durante más de dos décadas.</p>
+            <p>Nuestro horno de leña, importado directamente desde Italia, garantiza que cada pizza tenga ese sabor inconfundible que nos caracteriza. La masa es preparada diariamente con harinas premium y fermentada lentamente para obtener esa textura perfecta.</p>
+            <p>En Medellín, nos enorgullece ser la referencia en pizza auténtica. Ven y experimenta la diferencia.</p>
+        </div>
+        <img src="https://res.cloudinary.com/dm5c9b5cu/image/upload/w_500,h_350,c_fill,q_auto/IMG_0292_ohl8hm" alt="Horno de leña tradicional" style="width: 100%; height: 350px; object-fit: cover; border-radius: 10px; box-shadow: 0 10px 30px rgba(92, 64, 51, 0.15);">
+    </div>
+</section>
+
+<!-- MENU SECTION -->
+<section id="menu">
+    <h2>Nuestro Menú</h2>
+    <div class="menu-grid">
+        <div class="menu-card">
+            <img src="https://res.cloudinary.com/dm5c9b5cu/image/upload/w_300,h_200,c_fill,q_auto/IMG_0295_cn7gky" alt="Pizza Margherita" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+            <h3>Margherita</h3>
+            <div class="price">$28.000</div>
+            <p>La clásica. Salsa de tomate, queso mozzarella fresco y albahaca. Simplicidad y perfección en cada bocado.</p>
+        </div>
+        <div class="menu-card">
+            <img src="https://res.cloudinary.com/dm5c9b5cu/image/upload/w_300,h_200,c_fill,q_auto/IMG_0290_zfvmq0" alt="Quattro Formaggi" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+            <h3>Quattro Formaggi</h3>
+            <div class="price">$36.000</div>
+            <p>Una explosión de sabores. Mozzarella, parmesano, gorgonzola y queso de cabra. Para los amantes del queso.</p>
+        </div>
+        <div class="menu-card">
+            <img src="https://res.cloudinary.com/dm5c9b5cu/image/upload/w_300,h_200,c_fill,q_auto/IMG_0291_ytogps" alt="Pepperoni Artesanal" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+            <h3>Pepperoni Artesanal</h3>
+            <div class="price">$32.000</div>
+            <p>Pepperoni importado, mozzarella de búfala y orégano. Clásica y deliciosa con un toque de picante.</p>
+        </div>
+        <div class="menu-card">
+            <img src="https://res.cloudinary.com/dm5c9b5cu/image/upload/w_300,h_200,c_fill,q_auto/IMG_0294_jqpspg" alt="Vegetariana Gourmet" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+            <h3>Vegetariana Gourmet</h3>
+            <div class="price">$30.000</div>
+            <p>Tomates cherry, champiñones frescos, rúcula, calabacín asado y queso fresco. Vegana sin sacrificar sabor.</p>
+        </div>
+        <div class="menu-card">
+            <img src="https://res.cloudinary.com/dm5c9b5cu/image/upload/w_300,h_200,c_fill,q_auto/IMG_0292_ohl8hm" alt="Classico Deluxe" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+            <h3>Classico Deluxe</h3>
+            <div class="price">$40.000</div>
+            <p>Nuestra especialidad. Prosciutto, jamón serrano, queso de cabra, nueces y miel. Un equilibrio perfecto de sabores.</p>
+        </div>
+        <div class="menu-card">
+            <img src="https://res.cloudinary.com/dm5c9b5cu/image/upload/w_300,h_200,c_fill,q_auto/IMG_0294_jqpspg" alt="Ambiente del local" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+            <h3>Carnívora Italiana</h3>
+            <div class="price">$38.000</div>
+            <p>Para los amantes de la carne. Prosciutto, salchicha italiana, bacon y carne molida. Abundante y sabrosa.</p>
+        </div>
+    </div>
+</section>
+
+<!-- LOYALTY PROGRAM SECTION -->
+<section id="loyalty" style="background: linear-gradient(135deg, var(--accent-red) 0%, var(--terra-medium) 100%); color: var(--cream);">
+    <h2 style="color: var(--cream);">Programa de Puntos</h2>
+    <div style="max-width: 900px; margin: 3rem auto; text-align: center;">
+        <p style="font-size: 1.2rem; margin-bottom: 2rem; line-height: 1.8;">
+            Cada pizza que compres suma puntos. Acumula y canjea por pizzas gratis, descuentos especiales y mucho más. 
+            <br><strong>¡Tus compras tienen recompensa!</strong>
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div style="background: rgba(245, 241, 232, 0.15); padding: 2rem; border-radius: 10px; backdrop-filter: blur(10px);">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">🎯</div>
+                <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: 0.5rem;">1 Punto</h3>
+                <p>Por cada $1.000 gastado</p>
+            </div>
+            <div style="background: rgba(245, 241, 232, 0.15); padding: 2rem; border-radius: 10px; backdrop-filter: blur(10px);">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">🍕</div>
+                <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: 0.5rem;">Pizza Gratis</h3>
+                <p>Con 200 puntos</p>
+            </div>
+            <div style="background: rgba(245, 241, 232, 0.15); padding: 2rem; border-radius: 10px; backdrop-filter: blur(10px);">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">🎁</div>
+                <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: 0.5rem;">Beneficios</h3>
+                <p>Acceso a promociones exclusivas</p>
+            </div>
+        </div>
+        <button class="cta-button" style="margin-top: 2rem;" onclick="document.getElementById('contact').scrollIntoView();">
+            Regístrate Ahora
+        </button>
+    </div>
+</section>
+
+
+<section id="contact">
+    <h2>Contáctanos</h2>
+    <div class="contact-info">
+        <div class="contact-card">
+            <h3>📍 Ubicación</h3>
+            <p>Carrera 45 #19-99<br>El Poblado, Medellín</p>
+        </div>
+        <div class="contact-card">
+            <h3>📱 WhatsApp & Teléfono</h3>
+            <p><a href="tel:+573105551234">+57 310 555 1234</a><br><a href="https://wa.me/573105551234">WhatsApp</a></p>
+        </div>
+        <div class="contact-card">
+            <h3>🕐 Horarios</h3>
+            <p>Lunes a Jueves: 11 AM - 11 PM<br>Viernes a Domingo: 11 AM - 1 AM</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; 2024 Pizzería Classico. Todos los derechos reservados. Hecho con ❤️ en Medellín.</p>
+</footer>
+```
+
+</body>
+</html>
